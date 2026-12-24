@@ -1,0 +1,18 @@
+workflows:
+  sam-apk:
+    name: Sam APK
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      java: 17
+    scripts:
+      - name: Build
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR"
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/g.zip
+          unzip -q /tmp/g.zip -d /tmp
+          chmod +x /tmp/gradle-8.7/bin/gradle
+          /tmp/gradle-8.7/bin/gradle assembleRelease --no-daemon --stacktrace
+    artifacts:
+      - app/build/outputs/**/*.apk
